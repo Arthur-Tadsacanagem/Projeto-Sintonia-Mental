@@ -313,3 +313,14 @@ body.dark-mode .toggle-password {
     .checklist-icon.complete {
       color: #388e3c;
     }
+    .password-checklist {
+  display: none; /* Oculta inicialmente */
+}
+
+.password-checklist.visible {
+  display: block; /* Mostra quando o usuário começa a digitar */
+}
+.password-checklist.erro-sequencia {
+  border: 2px solid #d32f2f;
+  background-color: #ffeaea;
+}

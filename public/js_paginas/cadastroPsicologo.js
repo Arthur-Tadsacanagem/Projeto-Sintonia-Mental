@@ -1,8 +1,6 @@
 // ===================================
 // I. ACESSIBILIDADE: TEMA ESCURO
 // ===================================
-
-// Alternância de modo escuro
 const toggleTemaBtn = document.getElementById("toggle-tema");
 toggleTemaBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark-mode");
@@ -11,8 +9,6 @@ toggleTemaBtn.addEventListener("click", () => {
 // ===================================
 // II. ACESSIBILIDADE: CONTROLE DE FONTE
 // ===================================
-
-// Controle de tamanho de fonte
 let fontSize = 16;
 const aumentarFonteBtn = document.getElementById("aumentar-fonte");
 const diminuirFonteBtn = document.getElementById("diminuir-fonte");
@@ -35,17 +31,9 @@ diminuirFonteBtn.addEventListener("click", () => {
     }
 });
 
-
 // ===================================
 // III. MÁSCARA E VALIDAÇÃO DE CPF
 // ===================================
-
-/**
- * Função de Validação de CPF.
- * (Mantenha esta função fora do escopo do listener para que a máscara a encontre)
- * @param {string} cpf - O CPF a ser validado (pode conter pontuação).
- * @returns {boolean} True se o CPF for válido.
- */
 function validarCPF(cpf) {
     cpf = cpf.replace(/[^\d]+/g, '');
     if (cpf.length != 11 || /^(\d)\1+$/.test(cpf)) return false;
@@ -65,7 +53,6 @@ function validarCPF(cpf) {
     return true;
 }
 
-// Máscara de CPF: 000.000.000-00
 const cpfInput = document.getElementById('CPF');
 cpfInput.addEventListener('input', () => {
     let cpf = cpfInput.value.replace(/\D/g, '');
@@ -76,13 +63,11 @@ cpfInput.addEventListener('input', () => {
     cpfInput.value = cpf;
 });
 
-
 // ==========================================================
-// IV. VALIDAÇÃO E SUBMISSÃO DO FORMULÁRIO (COM RECAPTCHA)
-// (Função convertida para async para usar fetch)
+// IV. VALIDAÇÃO E SUBMISSÃO DO FORMULÁRIO
 // ==========================================================
 document.querySelector('form').addEventListener('submit', async function (event) {
-    event.preventDefault(); // Previne o envio padrão do formulário
+    event.preventDefault();
 
     const nome = document.getElementById('Nome');
     const cpf = document.getElementById('CPF');
@@ -95,15 +80,14 @@ document.querySelector('form').addEventListener('submit', async function (event)
     const emailError = document.getElementById('emailError');
     const senhaError = document.getElementById('senhaError');
     const confirmarSenhaError = document.getElementById('confirmarSenhaError');
-    const generalError = document.getElementById('generalError'); // Para erros gerais/CAPTCHA
+    const generalError = document.getElementById('generalError');
 
-    // Limpeza de erros
-    nomeError.innerText = '';
-    cpfError.innerText = '';
-    emailError.innerText = '';
-    senhaError.innerText = '';
-    confirmarSenhaError.innerText = '';
-    generalError.innerText = '';
+    nomeError.textContent = '';
+    cpfError.textContent = '';
+    emailError.textContent = '';
+    senhaError.textContent = '';
+    confirmarSenhaError.textContent = '';
+    generalError.textContent = '';
 
     nome.classList.remove('error');
     cpf.classList.remove('error');
@@ -113,27 +97,22 @@ document.querySelector('form').addEventListener('submit', async function (event)
 
     let hasError = false;
 
-    // ********* VALIDAÇÕES DE FRONT-END *********
     const nomeValor = nome.value.trim();
-    if (nomeValor === '') {
-        nomeError.innerText = 'O campo nome é obrigatório.';
-        nome.classList.add('error');
-        hasError = true;
-    } else if (nomeValor.split(' ').length < 2) {
-        nomeError.innerText = 'Digite pelo menos nome e sobrenome.';
+    if (nomeValor === '' || nomeValor.split(' ').length < 2) {
+        nomeError.textContent = 'Digite nome e sobrenome.';
         nome.classList.add('error');
         hasError = true;
     }
 
     if (!validarCPF(cpf.value)) {
-        cpfError.innerText = 'CPF inválido.';
+        cpfError.textContent = 'CPF inválido.';
         cpf.classList.add('error');
         hasError = true;
     }
 
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!regexEmail.test(email.value)) {
-        emailError.innerText = 'Por favor, insira um e-mail válido.';
+        emailError.textContent = 'E-mail inválido.';
         email.classList.add('error');
         hasError = true;
     }
@@ -143,114 +122,90 @@ document.querySelector('form').addEventListener('submit', async function (event)
     const regexNumero = /[0-9]/;
 
     if (senha.value !== confirmarSenha.value) {
-        confirmarSenhaError.innerText = 'As senhas não coincidem.';
+        confirmarSenhaError.textContent = 'As senhas não coincidem.';
         confirmarSenha.classList.add('error');
         hasError = true;
-    } else if (senha.value.length < 8 ||
+    } function temSequenciaNumerica(str) {
+        const numeros = str.replace(/\D/g, '');
+        for (let i = 0; i < numeros.length - 2; i++) {
+            const a = parseInt(numeros[i]);
+            const b = parseInt(numeros[i + 1]);
+            const c = parseInt(numeros[i + 2]);
+            if ((a + 1 === b && b + 1 === c) || (a - 1 === b && b - 1 === c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Validação da senha no envio
+    if (senha.value !== confirmarSenha.value) {
+        confirmarSenhaError.textContent = 'As senhas não coincidem.';
+        confirmarSenha.classList.add('error');
+        hasError = true;
+    } else if (
+        senha.value.length < 8 ||
         !regexCaractereEspecial.test(senha.value) ||
         !regexMaiuscula.test(senha.value) ||
-        !regexNumero.test(senha.value)) {
-        senhaError.innerText = 'A senha deve ter no mínimo 8 caracteres, 1 caractere especial, 1 maiúscula e 1 número.';
+        !regexNumero.test(senha.value)
+    ) {
+        senhaError.textContent = 'A senha deve ter 8+ caracteres, 1 maiúscula, 1 número e 1 especial.';
+        senha.classList.add('error');
+        hasError = true;
+    } else if (temSequenciaNumerica(senha.value)) {
+        senhaError.textContent = 'Evite usar números em sequência, como 123456 ou 654321.';
         senha.classList.add('error');
         hasError = true;
     }
-    // ********* FIM DAS VALIDAÇÕES DE FRONT-END *********
+    if (hasError) return;
 
-    if (hasError) {
-        // Se houver erro de validação de campo, interrompe o processo.
+    const recaptchaToken = document.querySelector('[name="g-recaptcha-response"]')?.value || null;
+    if (!recaptchaToken) {
+        generalError.textContent = 'Complete o reCAPTCHA.';
+        if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
         return;
     }
-    
-    // =================================================
-    // VALIDAÇÃO E EXTRAÇÃO DO RECAPTCHA
-    // =================================================
-    // O reCAPTCHA injeta o token no formulário com o nome 'g-recaptcha-response'.
-    const recaptchaToken = document.querySelector('[name="g-recaptcha-response"]') ? 
-                           document.querySelector('[name="g-recaptcha-response"]').value : null;
 
-    if (!recaptchaToken) {
-        generalError.textContent = 'Por favor, complete a verificação "Não sou um robô" (reCAPTCHA).';
-        if (typeof grecaptcha !== 'undefined') {
-            grecaptcha.reset(); 
-        }
-        return; // BLOQUEIA O ENVIO SE O CAPTCHA NÃO FOI RESOLVIDO
-    }
-    // =================================================
-
-    // Preparação dos dados para envio (formato JSON que o Node.js espera)
     const formData = {
         nome: nomeValor,
         cpf: cpf.value.replace(/\D/g, ''),
         login: email.value.trim(),
         senha: senha.value,
         confirmarSenha: confirmarSenha.value,
-        recaptcha: recaptchaToken // 👈 OBRIGATÓRIO PARA O BACKEND
+        recaptcha: recaptchaToken
     };
 
     try {
-        // Envia para a rota de cadastro de Psicólogo
         const response = await fetch('/cadastrar', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData)
         });
 
         const result = await response.json();
+        if (!response.ok) throw result;
 
-        if (!response.ok) {
-            throw result;
-        }
-        
-        // Sucesso no Cadastro
-        alert('Cadastro de Psicólogo realizado com sucesso! Redirecionando...'); 
+        alert('Cadastro realizado com sucesso!');
         window.location.href = result.redirect || '/login.html';
-
-
     } catch (error) {
-        console.error('Erro na requisição ou resposta:', error);
-        
-        // TRATAMENTO DE ERROS DO BACKEND
-        if (error.error === 'cpf-exists') {
-            cpfError.textContent = error.message;
-            cpf.classList.add('error');
-        } else if (error.error === 'email-exists') {
-            emailError.textContent = error.message;
-            email.classList.add('error');
-        } else if (error.error === 'captcha-failed' || error.error === 'missing-captcha') {
-            // TRATAMENTO DO ERRO DO CAPTCHA VINDO DO BACKEND
-            generalError.textContent = 'Falha na verificação de segurança (reCAPTCHA). Por favor, tente novamente.';
-            if (typeof grecaptcha !== 'undefined') {
-                grecaptcha.reset(); 
-            }
-        } else {
-            generalError.textContent = error.message || 'Erro ao cadastrar. Por favor, tente novamente.';
-        }
+        console.error('Erro no cadastro:', error);
+        generalError.textContent = error.message || 'Erro ao cadastrar.';
     }
 });
 
-
 // ===================================
-// V. VISUALIZAÇÃO DE SENHA (TOGGLE)
+// V. VISUALIZAÇÃO DE SENHA
 // ===================================
-
-// CORREÇÃO PARA MOSTRAR/OCULTAR SENHAS
 document.addEventListener('click', function (event) {
     if (event.target.classList.contains('toggle-password') ||
         event.target.parentElement.classList.contains('toggle-password')) {
-
-        // Encontra o ícone mais próximo
         const icon = event.target.closest('.toggle-password');
         const targetId = icon.getAttribute('data-target');
         const input = document.getElementById(targetId);
 
         if (input) {
-            // Alterna entre password/text
             const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
             input.setAttribute('type', type);
-
-            // Alterna o ícone
             icon.classList.toggle('fa-eye');
             icon.classList.toggle('fa-eye-slash');
         }
@@ -258,45 +213,67 @@ document.addEventListener('click', function (event) {
 });
 
 // ===================================
-// VI. VALIDAÇÃO EM TEMPO REAL DA SENHA
+// VI. CHECKLIST DE SENHA (DINÂMICO)
 // ===================================
-
 const senhaInput = document.getElementById('Senha');
-// Certifique-se de que estes IDs existam no seu HTML
+const checklist = document.querySelector('.password-checklist');
 const checkLength = document.getElementById('checkLength');
 const checkSpecial = document.getElementById('checkSpecial');
 const checkUppercase = document.getElementById('checkUppercase');
 const checkNumber = document.getElementById('checkNumber');
 
-senhaInput.addEventListener('input', function() {
-    const senha = senhaInput.value;
-    
-    // Verifica se os elementos da lista de validação existem antes de manipular
-    if (!checkLength || !checkSpecial || !checkUppercase || !checkNumber) return;
+function updateCheck(element, condition) {
+    const icon = element.querySelector('.checklist-icon');
+    if (condition) {
+        icon.classList.remove('incomplete');
+        icon.classList.add('complete');
+        icon.textContent = '✓';
+    } else {
+        icon.classList.remove('complete');
+        icon.classList.add('incomplete');
+        icon.textContent = '✗';
+    }
+}
 
-    // Função auxiliar para atualizar o status do checklist
-    const updateCheck = (element, condition) => {
-        const icon = element.querySelector('.checklist-icon');
-        if (condition) {
-            icon.classList.remove('incomplete');
-            icon.classList.add('complete');
-            icon.textContent = '✓';
+if (senhaInput && checklist) {
+    senhaInput.addEventListener('input', () => {
+        const senha = senhaInput.value;
+
+        // Mostra ou esconde a checklist
+        if (senha.length > 0) {
+            checklist.classList.add('visible');
         } else {
-            icon.classList.remove('complete');
-            icon.classList.add('incomplete');
-            icon.textContent = '✗';
+            checklist.classList.remove('visible');
         }
-    };
-    
-    // Verificar comprimento
-    updateCheck(checkLength, senha.length >= 8);
-    
-    // Verificar caractere especial
-    updateCheck(checkSpecial, /[!@#$%^&*(),.?":{}|<>]/.test(senha));
-    
-    // Verificar letra maiúscula
-    updateCheck(checkUppercase, /[A-Z]/.test(senha));
-    
-    // Verificar número
-    updateCheck(checkNumber, /[0-9]/.test(senha));
-});
+
+        // Função para verificar sequência numérica (ex: 123456 ou 654321)
+        function temSequenciaNumerica(str) {
+            const numeros = str.replace(/\D/g, '');
+            for (let i = 0; i < numeros.length - 2; i++) {
+                const a = parseInt(numeros[i]);
+                const b = parseInt(numeros[i + 1]);
+                const c = parseInt(numeros[i + 2]);
+
+                // Crescente (ex: 1,2,3) ou decrescente (ex: 3,2,1)
+                if ((a + 1 === b && b + 1 === c) || (a - 1 === b && b - 1 === c)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Atualiza os requisitos
+        updateCheck(checkLength, senha.length >= 8);
+        updateCheck(checkSpecial, /[!@#$%^&*(),.?":{}|<>]/.test(senha));
+        updateCheck(checkUppercase, /[A-Z]/.test(senha));
+        updateCheck(checkNumber, /[0-9]/.test(senha));
+
+        // Verificação extra de sequência
+        const sequenciaInvalida = temSequenciaNumerica(senha);
+        if (sequenciaInvalida) {
+            checklist.classList.add('erro-sequencia');
+        } else {
+            checklist.classList.remove('erro-sequencia');
+        }
+    });
+}
