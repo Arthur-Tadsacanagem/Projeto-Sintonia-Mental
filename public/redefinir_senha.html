@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Redefinir Senha</title>
+  <link rel="stylesheet" href="/css_paginas/cadastro.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+  <div class="acessibilidade">
+    <button id="aumentar-fonte">A+</button>
+    <button id="diminuir-fonte">A-</button>
+    <button id="toggle-tema">Modo Escuro</button>
+  </div>
+
+  <div class="login-card">
+    <img src="/img/favicon.ico" alt="Ícone">
+    <h2>Defina sua nova senha</h2>
+
+    <form id="novaSenhaForm">
+      <div class="error-message" id="senhaError"></div>
+
+      <label>Nova Senha:</label>
+      <div class="input-with-icon">
+        <input type="password" id="Senha" name="senha" required placeholder="Digite sua nova senha">
+        <i class="fas fa-eye toggle-password" data-target="Senha"></i>
+      </div>
+
+      <!-- CHECKLIST -->
+      <div class="password-checklist" id="passwordChecklist">
+        <div class="checklist-item" id="checkLength"><span class="checklist-icon incomplete">✗</span> Mínimo 8 caracteres</div>
+        <div class="checklist-item" id="checkSpecial"><span class="checklist-icon incomplete">✗</span> 1 caractere especial</div>
+        <div class="checklist-item" id="checkUppercase"><span class="checklist-icon incomplete">✗</span> 1 letra maiúscula</div>
+        <div class="checklist-item" id="checkNumber"><span class="checklist-icon incomplete">✗</span> 1 número</div>
+      </div>
+
+      <label>Confirmar Senha:</label>
+      <div class="input-with-icon">
+        <input type="password" id="ConfirmarSenha" required placeholder="Confirme a nova senha">
+        <i class="fas fa-eye toggle-password" data-target="ConfirmarSenha"></i>
+      </div>
+
+      <div class="error-message" id="generalError"></div>
+
+      <button type="submit">Redefinir Senha</button>
+    </form>
+  </div>
+
+  <script src="/js_paginas/redefinir_senha.js"></script>
+</body>
+</html>

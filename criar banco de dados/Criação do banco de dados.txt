@@ -1,0 +1,102 @@
+-- Criação do banco de dados (execute primeiro se não existir)
+CREATE DATABASE postgres;
+
+-- Conecte-se ao banco de dados postgres e execute as seguintes queries:
+
+-- Tabela de usuários (psicólogos)
+CREATE TABLE IF NOT EXISTS usuarios (
+    id SERIAL PRIMARY KEY,
+    nome TEXT NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de credenciais dos psicólogos
+CREATE TABLE IF NOT EXISTS credenciais (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    login TEXT UNIQUE NOT NULL,
+    senha TEXT NOT NULL
+);
+
+-- Tabela de perfil dos psicólogos
+CREATE TABLE IF NOT EXISTS perfil_psicologos (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER UNIQUE NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    foto TEXT,
+    crp TEXT,
+    descricao TEXT,
+    especialidade TEXT,
+    abordagem TEXT,
+    modalidade TEXT,
+    celular TEXT
+);
+
+-- Tabela de pacientes
+CREATE TABLE IF NOT EXISTS pacientes (
+    id SERIAL PRIMARY KEY,
+    nome TEXT NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    data_nascimento DATE,
+    genero VARCHAR(20),
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de credenciais dos pacientes
+CREATE TABLE IF NOT EXISTS credenciais_pacientes (
+    id SERIAL PRIMARY KEY,
+    paciente_id INTEGER NOT NULL REFERENCES pacientes(id) ON DELETE CASCADE,
+    login TEXT UNIQUE NOT NULL,
+    senha TEXT NOT NULL
+);
+
+-- Tabela de perfil dos pacientes
+CREATE TABLE IF NOT EXISTS perfil_pacientes (
+    id SERIAL PRIMARY KEY,
+    paciente_id INTEGER UNIQUE NOT NULL REFERENCES pacientes(id) ON DELETE CASCADE,
+    foto TEXT,
+    telefone TEXT,
+    endereco TEXT,
+    cidade TEXT,
+    estado TEXT,
+    cep TEXT,
+    historico_medico TEXT
+);
+
+-- Tabela de relacionamento entre psicólogos e pacientes
+CREATE TABLE IF NOT EXISTS psicologo_paciente (
+    id SERIAL PRIMARY KEY,
+    psicologo_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    paciente_id INTEGER NOT NULL REFERENCES pacientes(id) ON DELETE CASCADE,
+    data_inicio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(psicologo_id, paciente_id)
+);
+
+-- Tabela de feedbacks
+CREATE TABLE IF NOT EXISTS feedbacks (
+    id SERIAL PRIMARY KEY,
+    paciente_id INTEGER NOT NULL REFERENCES pacientes(id) ON DELETE CASCADE,
+    psicologo_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+    atendimento_id INTEGER REFERENCES psicologo_paciente(id) ON DELETE SET NULL,
+    nota INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 5),
+    comentario TEXT,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(paciente_id, psicologo_id, atendimento_id)
+);
+
+-- Tabela para sessões (necessária para o connect-pg-simple)
+CREATE TABLE IF NOT EXISTS user_sessions (
+    sid VARCHAR NOT NULL COLLATE "default",
+    sess JSON NOT NULL,
+    expire TIMESTAMP(6) NOT NULL,
+    CONSTRAINT user_sessions_pkey PRIMARY KEY (sid)
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_sessions_expire ON user_sessions (expire);
+CREATE TABLE tokens_redefinicao (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES usuarios(id) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    expiracao TIMESTAMP NOT NULL,
+    usado BOOLEAN DEFAULT FALSE
+);
