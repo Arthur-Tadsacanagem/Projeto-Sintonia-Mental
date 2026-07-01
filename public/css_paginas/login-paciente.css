@@ -1,122 +1,340 @@
-/* === ESTILOS GERAIS: BODY e BACKGROUND === */
-body {
-    background: url('FUNDO.jpg') no-repeat center center/cover;
-    font-family: 'Poppins', sans-serif;
+/* ================= VARIÁVEIS GLOBAIS ================= */
+
+:root {
+    --cor-primaria: #1a3a5c;
+    --cor-destaque: #4a90d9;
+    --cor-sucesso: #2ecc71;
+
+    --cor-fundo-site: #f5f7fa;
+    --cor-fundo-card: rgba(255, 255, 255, 0.95);
+
+    --cor-texto-titulo: #1a3a5c;
+    --cor-texto-corpo: #5a6a7e;
+
+    --cor-borda: #dde4ee;
+
+    --sombra-suave: 0 4px 20px rgba(26, 58, 92, 0.08);
+    --sombra-hover: 0 12px 32px rgba(26, 58, 92, 0.14);
+
+    --raio-borda: 16px;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark-mode {
+    --cor-fundo-site: #121212;
+    --cor-fundo-card: rgba(30, 30, 30, 0.95);
+
+    --cor-texto-titulo: #f5f6fa;
+    --cor-texto-corpo: #cccccc;
+
+    --cor-borda: #333333;
+
+    --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --sombra-hover: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ================= RESET ================= */
+
+* {
     margin: 0;
     padding: 0;
-    height: 100vh;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ================= BODY ================= */
+
+body {
+    background: url('FUNDO.jpg') no-repeat center center/cover;
+    background-color: var(--cor-fundo-site);
+
+    min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column; /* Mantido para centralizar o card */
-    background-color: #648097; /* Cor de fallback sem imagem */
-    color: #333;
-    transition: background-color 0.3s, color 0.3s;
+    flex-direction: column;
+
+    color: var(--cor-texto-corpo);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
 }
 
 body::before {
-    /* Fundo da tela (imagem) */
     content: '';
+
     position: fixed;
+
     top: 0;
     left: 0;
+
     width: 100%;
     height: 100%;
+
     background: url('img/FUNDO.jpg') no-repeat center center/cover;
+
     z-index: -1;
+
     transition: opacity 0.3s ease-in-out;
 }
 
-/* === CARD: LOGIN E CADASTRO (Estilos Consolidados) === */
-.login-card,
-.Cadastre {
-    border-radius: 15px;
-    padding: 30px; /* Priorizando o padding maior da segunda definição */
-    width: 350px; /* Priorizando a largura maior da segunda definição */
-    text-align: center;
-    margin: 10px 0;
-    background-color: rgba(255, 255, 255, 0.502);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.3s;
-    /* Estilos de flex para layout interno */
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    position: relative;
+body.dark-mode::before {
+    opacity: 0.15;
+    background-color: rgba(0, 0, 0, 0.7);
+    mix-blend-mode: multiply;
 }
 
-.login-card h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
+/* ================= CARD LOGIN/CADASTRO ================= */
+
+.login-card,
+.Cadastre {
+    width: 350px;
+
+    padding: 34px;
+
+    margin: 10px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    position: relative;
+
+    border-radius: var(--raio-borda);
+
+    background: var(--cor-fundo-card);
+
+    backdrop-filter: blur(6px);
+
+    border: 1px solid var(--cor-borda);
+
+    box-shadow: var(--sombra-suave);
+
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+
+    
 }
+
+.login-card:hover,
+.Cadastre:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+.login-card::before,
+.Cadastre::before {
+    content: '';
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #4a90d9,
+        #7ab8ed
+    );
+
+    border-radius: 16px 16px 0 0;
+}
+
+.login-card h2,
+.Cadastre h2 {
+    color: var(--cor-texto-titulo);
+
+    margin-bottom: 8px;
+
+    font-size: 1.8rem;
+    font-weight: 600;
+
+    letter-spacing: -0.02em;
+}
+
+/* ================= LABELS ================= */
 
 .login-card label,
 .form-group label {
-    /* Estilo de label unificado */
     display: block;
-    text-align: left;
-    margin-bottom: 5px;
+
     width: 100%;
+
+    text-align: left;
+
+    margin-bottom: 8px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    color: var(--cor-texto-titulo);
+
+    
 }
+/* Container que alinha a logo e o texto */
+.logo-container {
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-bottom: 25px; 
+}
+
+/* Tamanho da imagem da logo */
+.logo-img {
+    width: 50px; 
+    height: auto;
+}
+
+/* Estilo principal do texto (Aplica na palavra 'Sintonia') */
+.logo-texto {
+    /* ⚠️ TROQUE PELA FONTE DA SUA HOME, ex: 'Poppins', 'Roboto', 'Montserrat' */
+    font-family: 'Inter', sans-serif; 
+    font-size: 26px;
+    font-weight: 700;
+    color: #2D3748; /* Cinza chumbo/escuro para dar contraste com o azul */
+    margin: 0;
+}
+
+/* Estilo do destaque (Aplica na palavra 'Mental') */
+.destaque-azul {
+    /* ⚠️ AQUI ENTRA O AZUL DA SUA HOME! */
+    color: #007BFF; /* Substitua esse HEX pelo azul exato do seu home.css */
+}
+/* ================= INPUTS ================= */
 
 .login-card input,
 .form-group input {
-    /* Estilo de input unificado */
     width: 100%;
-    padding: 12px; /* Priorizando o padding maior */
-    margin-bottom: 15px; /* Margem padrão entre campos */
-    border: 1px solid #ddd;
-    border-radius: 15px;
-    transition: background-color 0.3s, color 0.3s;
-    box-sizing: border-box;
+
+    padding: 14px 16px;
+
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+
+    border: 1.5px solid var(--cor-borda);
+
+    background: rgba(255,255,255,0.8);
+
+    color: var(--cor-texto-corpo);
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition: all 0.3s ease;
 }
 
-/* === BOTÕES (Comuns para Card) === */
+.login-card input:focus,
+.form-group input:focus {
+    border-color: var(--cor-destaque);
+
+    box-shadow:
+        0 0 0 3px rgba(74, 144, 217, 0.12);
+
+    background: white;
+}
+
+body.dark-mode .login-card input,
+body.dark-mode .form-group input {
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+/* ================= BOTÕES ================= */
+
 .login-card button {
     width: 100%;
-    padding: 15px;
-    background-color: #ffffff;
-    color: #333;
-    border: 2px solid #ccc;
-    border-radius: 15px;
+
+    padding: 14px 20px;
+
+    margin-top: 8px;
+
+    border: none;
+
+    border-radius: 12px;
+
     cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
-    margin-top: 10px;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    letter-spacing: 0.02em;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #4a90d9 0%,
+        #2d6db5 100%
+    );
+
+    box-shadow:
+        0 6px 16px rgba(74, 144, 217, 0.25);
+
+    transition: all 0.3s ease;
 }
 
 .login-card button:hover {
-    background-color: #f0f0f0;
-    border-color: #999;
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        135deg,
+        #2d6db5 0%,
+        #1a3a5c 100%
+    );
+
+    box-shadow:
+        0 8px 20px rgba(74, 144, 217, 0.35);
 }
 
 .login-card button:disabled {
-    background-color: #cccccc;
-    color: #666666;
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* === LINKS === */
+/* ================= LINKS ================= */
+
 a {
-    color: #000000;
+    color: var(--cor-destaque);
     text-decoration: none;
+
+    transition: 0.3s;
 }
 
 a:hover {
+    color: var(--cor-primaria);
     text-decoration: underline;
 }
 
 .login-card a {
-    color: inherit; /* Garante que links dentro do card sigam o tema */
+    color: inherit;
 }
 
-/* === LAYOUT DE FORMULÁRIO (Se usar form-grid) === */
+/* ================= FORM GRID ================= */
+
 .form-grid {
-    /* Usado para envolver campos no formulário de registro */
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
+
+    gap: 16px;
+
+    margin-bottom: 10px;
+
     text-align: left;
 }
 
@@ -124,57 +342,89 @@ a:hover {
     width: 100%;
 }
 
-/* === SENHA COM ÍCONE (Olhinho) === */
+/* ================= INPUT COM ÍCONE ================= */
+
 .password-container,
 .input-with-icon {
-    /* Contêiner para posicionar o ícone de toggle */
     position: relative;
 }
 
 .password-container {
-    margin-bottom: 15px; /* Garante a margem padrão entre campos */
+    margin-bottom: 10px;
 }
 
-/* Sobrescreve o estilo de input para adicionar espaço para o ícone */
 .input-with-icon input {
-    padding-right: 40px; /* Espaço extra para o ícone */
+    padding-right: 44px;
 }
 
 .toggle-password {
     position: absolute;
+
     right: 15px;
-    top: 50%; /* Centraliza verticalmente o ícone */
+    top: 50%;
+
     transform: translateY(-50%);
+
     cursor: pointer;
-    color: #666; /* Priorizando o #666 para o ícone padrão */
+
+    color: var(--cor-texto-corpo);
+
     background: none;
     border: none;
+
     padding: 0;
-    font-size: 16px;
+
+    font-size: 1rem;
+
     z-index: 2;
+
+    transition: color 0.3s ease;
 }
 
 .toggle-password:hover {
-    color: #333;
+    color: var(--cor-destaque);
 }
 
-/* === CHECKLIST DE VALIDAÇÃO DE SENHA === */
+body.dark-mode .toggle-password {
+    color: #bbbbbb;
+}
+
+body.dark-mode .toggle-password:hover {
+    color: white;
+}
+
+/* ================= CHECKLIST SENHA ================= */
+
 .password-checklist {
+    display: none;
+
     text-align: left;
-    margin-top: -10px;
-    margin-bottom: 15px;
-    font-size: 0.85rem;
-    display: none; /* Inicia oculto */
-    background-color: rgba(255, 255, 255, 0.7);
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
+
+    margin-top: -4px;
+    margin-bottom: 10px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.85);
+
+    border: 1px solid var(--cor-borda);
+
+    font-size: 0.88rem;
+
+    box-shadow: var(--sombra-suave);
+}
+
+.password-checklist.visible {
+    display: block;
 }
 
 .password-requirement {
     display: flex;
     align-items: center;
-    margin-bottom: 5px;
+
+    margin-bottom: 6px;
 }
 
 .password-requirement i {
@@ -183,110 +433,92 @@ a:hover {
 }
 
 .requirement-not-met {
-    color: #ff4d4d;
+    color: #e74c3c;
 }
 
 .requirement-met {
-    color: #2ecc71;
-}
-
-/* === ACESSIBILIDADE === */
-.acessibilidade {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    display: flex;
-    gap: 10px;
-}
-
-.acessibilidade button {
-    /* Estilo de botão de acessibilidade unificado */
-    padding: 8px 12px;
-    font-size: 1rem;
-    border: 1px solid #ddd; /* Mantido para contraste */
-    border-radius: 10px; /* Priorizando o border-radius maior */
-    cursor: pointer;
-    background-color: #ffffff;
-    color: #333;
-    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
-}
-
-.acessibilidade button:hover {
-    background-color: #f0f0f0;
-    border-color: #999;
-}
-.acessibilidade a {
-    padding: 8px 12px;
-    font-size: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    cursor: pointer;
-    background-color: #ffffff;
-    color: #333;
-    text-decoration: none; /* remove o sublinhado */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
-}
-
-/* Efeito hover igual aos botões */
-.acessibilidade a:hover,
-.acessibilidade button:hover {
-    background-color: #f0f0f0;
-    border-color: #bbb;
-    color: #000;
-}
-
-
-/* === MODO ESCURO (dark-mode) === */
-body.dark-mode {
-    /* Estilos do body em dark mode */
-    color: #e0e0e0; 
-    background-color: #121212;
-}
-
-body.dark-mode::before {
-    /* Estilo do background em dark mode */
-    opacity: 0.2; 
-    background-color: rgba(0, 0, 0, 0.8);
-    mix-blend-mode: multiply;
-}
-
-body.dark-mode .login-card,
-body.dark-mode .Cadastre {
-    /* Card em dark mode */
-    background-color: rgba(50, 50, 50, 0.9);
-    border: 1px solid #444;
-}
-
-body.dark-mode .login-card button,
-body.dark-mode .acessibilidade button {
-    /* Botões em dark mode */
-    background-color: #444;
-    color: #eee;
-    border-color: #666;
-}
-
-body.dark-mode .login-card button:hover,
-body.dark-mode .acessibilidade button:hover {
-    /* Botões hover em dark mode */
-    background-color: #555;
-    border-color: #777;
+    color: var(--cor-sucesso);
 }
 
 body.dark-mode .password-checklist {
-    /* Checklist de senha em dark mode */
-    background-color: rgba(50, 50, 50, 0.7);
+    background: #2a2a2a;
     border-color: #444;
 }
 
-body.dark-mode .toggle-password {
-    /* Ícone de senha em dark mode */
-    color: #aaa;
+/* ================= ACESSIBILIDADE ================= */
+
+.acessibilidade {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    gap: 10px;
+
+    z-index: 9999;
 }
 
-body.dark-mode .toggle-password:hover {
-    /* Ícone de senha hover em dark mode */
-    color: #fff;
+.acessibilidade button,
+.acessibilidade a {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--cor-borda);
+
+    background: var(--cor-fundo-card);
+
+    color: var(--cor-texto-titulo);
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    box-shadow: var(--sombra-suave);
+
+    transition: all 0.3s ease;
+}
+
+.acessibilidade button:hover,
+.acessibilidade a:hover {
+    transform: translateY(-2px);
+
+    background: var(--cor-destaque);
+
+    color: white;
+
+    border-color: transparent;
+}
+
+body.dark-mode .acessibilidade button,
+body.dark-mode .acessibilidade a {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #eeeeee;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+
+@media (max-width: 768px) {
+
+    .login-card,
+    .Cadastre {
+        width: 92%;
+        padding: 28px;
+    }
+
+    .form-grid {
+        gap: 14px;
+    }
+
+    .acessibilidade {
+        top: 15px;
+        right: 15px;
+    }
 }

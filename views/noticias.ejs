@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notícias - Sintonia Mental</title>
+</head>
+<body>
+
+  <h1>🧠 Notícias sobre Saúde Mental</h1>
+
+  <div id="noticias-container"></div>
+
+  <script>
+    fetch("/api/noticias")
+      .then(res => res.json())
+      .then(noticias => {
+        const container = document.getElementById("noticias-container");
+
+        // limpa antes (evita duplicar)
+        container.innerHTML = "";
+
+        noticias.forEach(noticia => {
+
+          const card = document.createElement("div");
+
+          card.style.border = "1px solid #ccc";
+          card.style.padding = "15px";
+          card.style.marginBottom = "15px";
+          card.style.borderRadius = "10px";
+          card.style.backgroundColor = "#f9f9f9";
+
+          const titulo = document.createElement("h3");
+          titulo.textContent = noticia.webTitle;
+
+          const data = document.createElement("p");
+          data.textContent = "Data: " + new Date(noticia.webPublicationDate).toLocaleDateString();
+
+          const link = document.createElement("a");
+          link.href = noticia.webUrl;
+          link.textContent = "🔗 Ler notícia completa";
+          link.target = "_blank";
+
+          card.appendChild(titulo);
+          card.appendChild(data);
+          card.appendChild(link);
+
+          container.appendChild(card);
+        });
+      })
+      .catch(err => {
+        console.error(err);
+        document.body.innerHTML += "<p>Erro ao carregar notícias</p>";
+      });
+  </script>
+
+</body>
+</html>

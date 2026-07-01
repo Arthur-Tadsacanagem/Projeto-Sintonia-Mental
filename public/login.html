@@ -18,13 +18,13 @@
    
 </head>
 <body>
-    <!-- Acessibilidade -->
-    <div class="acessibilidade">
-        <button id="aumentar-fonte">A+</button>
-        <button id="diminuir-fonte">A-</button>
-        <button id="toggle-tema">Modo Escuro</button>
-        <a href="/home" id="btn-home" class="acessibilidade-btn" title="Voltar para Home">🏠</a>
-    </div>
+    
+<div class="acessibilidade">
+    <button id="aumentar-fonte" class="btn-acessibilidade">A+</button>
+    <button id="diminuir-fonte" class="btn-acessibilidade">A-</button>
+    <button id="toggle-tema" class="btn-acessibilidade">🌓</button>
+    <a href="/home" id="btn-home" class="btn-acessibilidade" title="Voltar para Home">🏠</a>
+</div>
 
     <!-- Conteúdo Principal -->
     <main class="login-card">
@@ -34,8 +34,12 @@
             <div id="countdown" class="countdown">01:00</div>
         </div>
         
+        <div class="logo-container">
+        <img src="../img/favicon.ico" alt="Logo Sintonia Mental" class="logo-img">
+        <h1 class="logo-texto">Sintonia <span class="destaque-azul">Mental</span></h1>
+        </div>
+
         <form action="/login" method="POST" id="loginForm">
-            <img src="img/favicon.ico" alt="Logo Sintonia Mental">
             <h2>Login</h2>
 
             <div class="form-group">
@@ -73,8 +77,10 @@
 
             <div id="attemptsWarning" class="attempts-warning" style="display: none;"></div>
 
-            <div class="g-recaptcha" data-sitekey="6LcdP-4rAAAAALi6mKPn0ptg7lzRSxKbJH_KccmK"></div>
-            <button type="submit" id="submitButton">Entrar</button>
+           <div class="password-requirement" id="specialRequirement">
+                    </div>
+                </div> </div> <button type="submit" id="submitButton">Entrar</button>
+            <a href="/esqueci_senha.html" class="btn-secundario">Esqueci minha senha</a>
         </form>
     </main>
 

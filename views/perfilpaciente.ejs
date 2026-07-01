@@ -7,7 +7,7 @@
     <title>Meu Perfil de Paciente</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* === ESTILOS GERAIS (COPIADO DO PSICÓLOGO) — COM PALETA APLICADA === */
+/* ================= RESET E CONFIGURAÇÕES GERAIS ================= */
 * {
     margin: 0;
     padding: 0;
@@ -15,17 +15,19 @@
     font-family: 'Poppins', sans-serif;
 }
 
+/* ================= BODY E FUNDO ================= */
 body {
     background: url('https://images.pexels.com/photos/53594/lake-sunrise-fog-morning-53594.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center/cover;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #cdddec; /* cor de fundo principal */
+    background-color: #cdddec;
     padding: 20px;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* ================= CONTAINER PRINCIPAL ================= */
 .container {
     display: flex;
     flex-direction: column;
@@ -33,12 +35,16 @@ body {
     max-width: 1200px;
     height: auto;
     max-height: 90vh;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    border-radius: 15px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.95); /* cards brancos */
+
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(5px);
+
+    border-radius: 15px;
     border: 1px solid rgba(170, 190, 209, 0.6);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -47,13 +53,16 @@ body {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
-/* Barra Lateral (Sidebar) */
+/* ================= SIDEBAR ================= */
 .sidebar {
     width: 100%;
-    background: linear-gradient(135deg, #83b1d5 0%, #cdddec 100%); /* nova paleta */
     padding: 30px 20px;
+
+    background: linear-gradient(135deg, #83b1d5 0%, #cdddec 100%);
     color: #ffffff;
+
     text-align: center;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -63,10 +72,14 @@ body {
 .profile-avatar {
     width: 120px;
     height: 120px;
+
     border-radius: 50%;
-    margin-bottom: 15px;
     object-fit: cover;
+
+    margin-bottom: 15px;
+
     border: 4px solid rgba(255, 255, 255, 0.6);
+
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
@@ -79,65 +92,35 @@ body {
 .contact-info p {
     margin-bottom: 10px;
     font-size: 1em;
-    color: rgba(255,255,255,0.95);
+    color: rgba(255, 255, 255, 0.95);
 }
 
-/* Conteúdo Principal (Main Content) */
+/* ================= CONTEÚDO PRINCIPAL ================= */
 .main-content {
     width: 100%;
     padding: 30px;
     overflow-y: auto;
-    background: transparent; /* container já branco */
+    background: transparent;
 }
 
 .main-content h1 {
     text-align: center;
     margin-bottom: 30px;
+
     color: #2c3e50;
     font-weight: 600;
+
     position: relative;
 }
 
-/* Botões e Navegação */
-button,
-.navigate {
-    padding: 14px;
-    border-radius: 15px; /* aplicado: 15px */
-    background: linear-gradient(135deg, #83b1d5 0%, #cdddec 100%); /* primário -> secundário */
-    color: #ffffff;
-    border: none;
-    font-weight: 500;
-    text-align: center;
-    transition: all 0.3s ease;
-    display: inline-block;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(131, 177, 213, 0.28);
-    font-size: 16px;
-    text-decoration: none;
-    width: 100%;
-    margin-top: 15px;
-}
-
-.navigate {
-    margin-top: 30px;
-    text-transform: uppercase;
-}
-
-/* Hover: inverte para secundário claro com texto escuro */
-button:hover,
-.navigate:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(131, 177, 213, 0.32);
-    background: linear-gradient(135deg, #cdddec 0%, #ffffff 100%);
-    color: #2c3e50;
-}
-
-/* Estilo da Tabela de Atendimentos */
+/* ================= TABELA ================= */
 .atendimentos-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
-    background: var(--table-bg, #ffffff);
+
+    background: #ffffff;
+
     border-radius: 8px;
     overflow: hidden;
 }
@@ -150,13 +133,13 @@ button:hover,
 }
 
 .atendimentos-table th {
-    background-color: #83b1d5; /* cabeçalho na cor primária */
+    background-color: #83b1d5;
     color: #ffffff;
     font-weight: 600;
 }
 
 .atendimentos-table tr:nth-child(even) td {
-    background: #f7fbfd; /* leve variação para linhas pares */
+    background: #f7fbfd;
 }
 
 .no-data {
@@ -165,30 +148,119 @@ button:hover,
     color: #666;
 }
 
-/* Feedback button — seguir paleta (usei primária) */
+/* ================= BOTÕES ================= */
+button,
+.navigate,
 .feedback-btn {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 15px;
+
     background: linear-gradient(135deg, #83b1d5 0%, #cdddec 100%);
     color: #ffffff;
-    padding: 8px 12px;
-    border-radius: 15px; /* aplicado */
+
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
     text-decoration: none;
+
+    cursor: pointer;
+
     display: inline-block;
-    font-size: 0.9em;
-    transition: background 0.3s, color 0.3s;
-    box-shadow: 0 4px 10px rgba(131, 177, 213, 0.25);
-}
-.feedback-btn:hover {
-    background: linear-gradient(135deg, #cdddec 0%, #ffffff 100%);
-    color: #2c3e50;
+
+    box-shadow: 0 4px 10px rgba(131, 177, 213, 0.28);
+
+    transition: all 0.3s ease;
+
+    margin-top: 15px;
 }
 
-/* ================= ACESSIBILIDADE CSS - ABRIR PARA CIMA (INALTERADO) ================= */
-/* Botão Mestre (Inferior Direito) */
+.navigate {
+    margin-top: 30px;
+    text-transform: uppercase;
+}
+
+.feedback-btn {
+    font-size: 0.9em;
+    padding: 10px 14px;
+}
+
+button:hover,
+.navigate:hover,
+.feedback-btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(135deg, #cdddec 0%, #ffffff 100%);
+    color: #2c3e50;
+
+    box-shadow: 0 6px 15px rgba(131, 177, 213, 0.32);
+}
+
+/* ================= INPUTS E FORMULÁRIOS ================= */
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border: 1px solid rgba(170, 190, 209, 0.6);
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    font-size: 15px;
+    color: #2c3e50;
+
+    transition: all 0.3s ease;
+
+    margin-top: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: #83b1d5;
+
+    box-shadow: 0 0 0 3px rgba(131, 177, 213, 0.2);
+}
+
+/* ================= CARDS ================= */
+.card,
+.login-card,
+.Cadastre {
+    background: rgba(255, 255, 255, 0.95);
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    border: 1px solid rgba(170, 190, 209, 0.4);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+.card:hover,
+.login-card:hover,
+.Cadastre:hover {
+    transform: translateY(-3px);
+}
+
+/* ================= ACESSIBILIDADE ================= */
 .acessibilidade-toggle {
     position: fixed;
     bottom: 20px;
     right: 20px;
+
     z-index: 10000;
+
     transition: all 0.2s ease;
 }
 
@@ -196,19 +268,26 @@ button:hover,
     transform: scale(1.05);
 }
 
-/* Painel dos Botões (Abertura para CIMA) */
 .acessibilidade-panel {
     position: fixed;
     bottom: 80px;
     right: 20px;
+
     display: flex;
     flex-direction: column-reverse;
     gap: 15px;
+
     z-index: 9999;
+
     visibility: hidden;
     opacity: 0;
+
     transform: translateY(20px);
-    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s;
 }
 
 .acessibilidade-panel.show {
@@ -217,14 +296,17 @@ button:hover,
     transform: translateY(0);
 }
 
-/* === MODO ESCURO (Aplicação Universal) === */
+/* ================= DARK MODE ================= */
 body.dark-mode {
     background-color: #121212 !important;
     color: #e0e0e0 !important;
     background-image: none !important;
 }
 
-body.dark-mode .container {
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode .login-card,
+body.dark-mode .Cadastre {
     background: rgba(30, 30, 30, 0.95) !important;
     color: #e0e0e0 !important;
 }
@@ -238,30 +320,66 @@ body.dark-mode .sidebar {
     background: #1e1e1e !important;
 }
 
+body.dark-mode .atendimentos-table {
+    background: #1e1e1e !important;
+}
+
 body.dark-mode .atendimentos-table th {
     background-color: #333 !important;
     color: #e0e0e0 !important;
 }
 
-/* Dark Mode para Botões de Acessibilidade (apenas cores) — mantido */
+body.dark-mode .atendimentos-table td {
+    border-color: #444 !important;
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .atendimentos-table tr:nth-child(even) td {
+    background: #2a2a2a !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #333 !important;
+    color: #e0e0e0 !important;
+    border-color: #555 !important;
+}
+
+body.dark-mode .main-content h1,
+body.dark-mode .sidebar h2,
+body.dark-mode .contact-info p,
+body.dark-mode .no-data,
+body.dark-mode label {
+    color: #f0f0f0 !important;
+}
+
+/* ================= DARK MODE BOTÕES ================= */
+body.dark-mode button,
+body.dark-mode .navigate,
+body.dark-mode .feedback-btn,
 body.dark-mode .acessibilidade-toggle,
 body.dark-mode .acessibilidade-panel button,
 body.dark-mode .acessibilidade-panel a {
     background: #444 !important;
     color: #eee !important;
     border-color: #666 !important;
+
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
+body.dark-mode button:hover,
+body.dark-mode .navigate:hover,
+body.dark-mode .feedback-btn:hover,
 body.dark-mode .acessibilidade-toggle:hover,
 body.dark-mode .acessibilidade-panel button:hover,
 body.dark-mode .acessibilidade-panel a:hover {
     background: #555 !important;
     border-color: #777 !important;
-    color: white !important;
+    color: #ffffff !important;
 }
 
-/* Media Queries para Desktop */
+/* ================= RESPONSIVIDADE ================= */
 @media (min-width: 768px) {
     .container {
         flex-direction: row;
