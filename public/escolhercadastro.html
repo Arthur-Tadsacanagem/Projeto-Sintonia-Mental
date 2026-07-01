@@ -329,6 +329,27 @@ body::before {
             #2d6db5 100%
         );
 }
+/* Container da logo */
+.logo-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Cor do texto em geral */
+.logo-texto {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #2D3748 !important; /* Cor padrão */
+    margin: 0 !important;
+}
+
+/* Forçando a cor apenas no SPAN */
+.logo-texto .destaque-azul {
+    color: #007BFF !important; /* O azul da home */
+}
 
 /* ================= RESPONSIVIDADE ================= */
 
@@ -366,13 +387,19 @@ body::before {
     <a href="/home" id="btn-home" class="btn-acessibilidade" title="Voltar para Home">🏠</a>
 </div>
 
+
+
+
     <!-- Conteúdo Principal -->
     <div class="layout-botao">
-        <img src="img/favicon.ico" alt="Logo Sintonia Mental">
-        <h1>Bem-vindo ao Sintonia Mental</h1>
-        <a href="cadastro.html"><button type="button">Sou Psicólogo</button></a>
+        <div class="logo-container">
+    <img src="../img/favicon.ico" alt="Logo Sintonia Mental" class="logo-img">
+    <h1 class="logo-texto">Sintonia <span class="destaque-azul">Mental</span></h1>
+</div>
+        <h2>Bem vindo</h2>
+        <a href="login.html"><button type="button">Sou Psicólogo</button></a>
         <br><br>
-        <a href="cadastro_paciente.html"><button type="button">Sou Paciente</button></a>
+        <a href="login-paciente.html"><button type="button">Sou Paciente</button></a>
     </div>
 
 

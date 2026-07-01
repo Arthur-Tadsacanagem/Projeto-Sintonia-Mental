@@ -9,10 +9,11 @@ const router = express.Router();
 // Configuração do PostgreSQL
 const pool = new Pool({
   user: 'postgres',
-  host: 'localhost',
-  database: 'postgres',
-  password: 'admin',
-  port: 5432,
+  host: 'localhost',
+  database: 'postgres',
+  password: '13022023',
+  port: 5432,
+
 });
 
 // ✅ CORREÇÃO: Use SENHA DE APP do Google
@@ -78,7 +79,7 @@ router.post('/recuperar-senha', async (req, res) => {
         [userId, token, expiracao]
       );
 
-      const link = `http://localhost:3000/redefinir_senha.html?token=${token}`;
+      const link = `http://localhost:3001/redefinir_senha.html?token=${token}`;
       
       console.log('📤 Enviando email para:', email);
       
